@@ -1,0 +1,148 @@
+<!-- pages/bartender/bartender.wxml -->
+<view class="container">
+
+  <!-- 顶部固定区域 -->
+  <view class="search-section">
+    <view class="search-capsule" bindtap="goToChat">
+      <view class="search-content">
+        <icon type="search" size="14" color="#999" style="margin-right:8px;"/>
+        <text class="search-text">告诉我你现在有什么酒...</text>
+      </view>
+      <view class="search-btn">AI 调酒</view>
+    </view>
+  </view>
+
+    <!-- 2. 导航区域 (滑动到顶部时吸住) -->
+  <view class="sticky-nav">
+    <!-- 一级导航 -->
+    <view class="main-tabs">
+      <view class="tab-item {{currentTab === 'classic' ? 'active' : ''}}" 
+            bindtap="onTapMainTab" data-tab="classic">精选经典</view>
+      <view class="tab-item {{currentTab === 'base' ? 'active' : ''}}" 
+            bindtap="onTapMainTab" data-tab="base">基酒分类</view>
+      <view class="tab-item {{currentTab === 'flavor' ? 'active' : ''}}" 
+            bindtap="onTapMainTab" data-tab="flavor">风味分类</view>
+    </view>
+
+    <!-- 二级导航 (仅在有数据时显示) -->
+    <!-- 注意：这里用了 hidden 而不是 wx:if，防止布局闪烁，或者保持 wx:if 也可以 -->
+    <scroll-view class="sub-filters" scroll-x="true" style="width: 100%" wx:if="{{subFiltersList.length > 0}}">
+      <block wx:for="{{subFiltersList}}" wx:key="key">
+        <view class="filter-chip {{subFilter === item.key ? 'active' : ''}}" 
+              bindtap="onTapSubFilter" data-key="{{item.key}}">
+          {{item.name}}
+        </view>
+      </block>
+    </scroll-view>
+  </view>
+
+  <!-- 列表区域 -->
+  <scroll-view class="scroll-content" scroll-y scroll-into-view="{{scrollIntoView}}" scroll-with-animation>
+    <view class="section-header">
+      <text class="title">灵感酒单</text>
+      <text class="subtitle">Inspiration</text>
+    </view>
+    
+    
+    <block wx:for="{{displayList}}" wx:key="id">
+      <!-- 如果是新字母开头，添加字母标识 -->
+      <view wx:if="{{index === 0 || displayList[index - 1].pinyinFirstLetter !== item.pinyinFirstLetter}}" 
+            class="letter-section" id="letter-{{item.pinyinFirstLetter}}">
+        <text class="letter-label">{{item.pinyinFirstLetter}}</text>
+      </view>
+
+      <view class="drink-card" bindtap="showDetail" data-id="{{item.id}}">
+        <!-- 左侧：视觉化比例条 -->
+        <view class="visual-glass">
+          <block wx:for="{{item.ingredients}}" wx:for-item="ing" wx:key="name">
+            <view 
+              class="liquid-layer" 
+              style="background: {{ing.color}}; flex: {{ing.amount}};"
+            ></view>
+          </block>
+        </view>
+
+        <!-- 右侧：信息区 -->
+        <view class="card-info">
+          <view class="info-top">
+            <text class="drink-name">{{item.name}}</text>
+            <text class="drink-desc">{{item.desc}}</text>
+          </view>
+          
+          <view class="tag-row">
+            <text wx:for="{{item.tags}}" wx:key="*this" class="tag">{{item}}</text>
+          </view>
+        </view>
+
+        <!-- 右下角：箭头 -->
+        <view class="action-icon">
+          <text class="iconfont">></text> 
+        </view>
+
+      </view>
+    </block>
+    
+    <!-- 空状态提示 -->
+    <view wx:if="{{displayList.length === 0}}" class="empty-tip">
+      暂无此类鸡尾酒
+    </view>
+    
+    <!-- 底部占位 -->
+    <view class="footer-spacer"></view>
+  </scroll-view>
+
+  <!-- 右侧字母表导航 -->
+  <view class="alphabet-nav">
+    <block wx:for="{{alphabet}}" wx:key="*this">
+      <view 
+        class="alphabet-item {{availableLetters.indexOf(item) !== -1 ? 'available' : 'disabled'}}"
+        bindtap="onTapLetter"
+        data-letter="{{item}}">
+        {{item}}
+      </view>
+    </block>
+  </view>
+
+  
+  <!-- 弹窗组件 -->
+  <view class="mask {{showModal ? 'show' : ''}}" bindtap="closeModal"></view>
+
+  <view class="detail-modal {{showModal ? 'show' : ''}}">
+    <view class="close-btn" bindtap="closeModal"></view>
+    <!-- 2. 内容区域 -->
+    <scroll-view scroll-y class="modal-content">
+      <view class="modal-header">
+        <text class="modal-title">{{currentItem.name}}</text>
+      </view>
+
+      
+      <!-- 模块 A：配方 Recipe -->
+      <view class="modal-section">
+        <view class="section-title">配方 Recipe</view>
+        <view class="ingredient-list">
+          <view wx:for="{{currentItem.ingredients}}" wx:key="name" class="ing-row">
+            <text class="ing-name">{{item.name}}</text>
+            <view class="dashed-line"></view>
+            <text class="ing-amount">{{item.measure||item.amount}}</text>
+          </view>
+        </view>
+      </view>
+      <!-- 模块 B：步骤 Steps -->
+      <view class="modal-section">
+        <view class="section-title">步骤 Steps</view>
+        <view class="steps-container">
+          <!-- 循环渲染步骤数组 -->
+          <view class="step-item" wx:for="{{currentItem.steps}}" wx:key="*this">
+            <text class="step-num">{{index + 1}}.</text>
+            <text class="step-content">{{item}}</text>
+          </view>
+        </view>
+      </view>
+      <!-- 底部留一点空白，防止滑到底太挤 -->
+      <view style="height: 40rpx;"></view>
+    </scroll-view>
+     
+  </view>
+
+    
+</view>

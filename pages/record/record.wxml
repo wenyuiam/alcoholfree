@@ -1,0 +1,116 @@
+<!-- record.wxml -->
+<view class="container">
+
+  <!-- 1. 头部：日期与时间 -->
+  <view class="section-card">
+    <view class="header-row">
+      <text class="title">今天喝了什么？</text>
+      <picker mode="date" value="{{date}}" bindchange="bindDateChange">
+        <view class="date-picker">
+          {{date}} <text class="icon">📅</text>
+        </view>
+      </picker>
+    </view>
+  </view>
+
+  <!-- 2. 酒款信息 -->
+  <!-- record.wxml -->
+<view class="section-card">
+  <!-- 标题单独一行，更清晰 -->
+  <view class="card-header">
+    <text class="label">酒款与用量</text>
+  </view>
+
+  <view class="cocktail-control-row">
+    <!-- 左侧：酒名输入框 (模拟搜索条样式) -->
+    <view class="name-input-box">
+      <text class="search-icon">🔍</text>
+      <input 
+        class="real-input" 
+        placeholder="输入..." 
+        placeholder-class="placeholder-style"
+        model:value="{{cocktailName}}" 
+        bindinput="bindNameInput"
+      />
+    </view>
+
+    <!-- 右侧：紧凑型步进器 -->
+    <view class="stepper-compact">
+      <view class="step-btn-small" bindtap="minusAmount">-</view>
+      <text class="step-num-small">{{amount}}</text>
+      <view class="step-btn-small active" bindtap="addAmount">+</view>
+    </view>
+  </view>
+</view>
+
+<!-- 3. 氛围与感受 -->
+<view class="section-card">
+  
+  <!-- === 心情选择 (保留原样 + 可滑动) === -->
+  <text class="label">此刻心情</text>
+  <scroll-view class="scroll-container" scroll-x="true" enable-flex="true">
+    <view 
+      wx:for="{{moodOptions}}" 
+      wx:key="index"
+      class="mood-item {{selectedMood === item.label ? 'selected' : ''}}"
+      data-mood="{{item.label}}"
+      bindtap="selectMood"
+    >
+      <text class="mood-emoji">{{item.emoji}}</text>
+      <text class="mood-text">{{item.label}}</text>
+    </view>
+  </scroll-view>
+
+  <!-- === 场景选择 (保留原样 + 可滑动) === -->
+  <text class="label" style="margin-top: 40rpx; display: block;">饮酒场景</text>
+  <scroll-view class="scroll-container" scroll-x="true" enable-flex="true">
+    <view 
+      wx:for="{{sceneOptions}}" 
+      wx:key="index"
+      class="tag {{selectedScene === item ? 'tag-active' : ''}}"
+      data-scene="{{item}}"
+      bindtap="selectScene"
+    >
+      {{item}}
+    </view>
+  </scroll-view>
+
+</view>
+
+
+
+
+  <!-- 4. 备注与图片 -->
+<view class="section-card">
+  <text class="label">记录瞬间</text>
+  <!-- 这是一个整合的大容器 -->
+  <view class="note-photo-wrapper">
+    <!-- 左侧：文字输入区 -->
+    <textarea 
+      class="note-input-left" 
+      placeholder="写点什么吧..." 
+      placeholder-class="placeholder-style"
+      model:value="{{note}}"
+      maxlength="140"
+      disable-default-padding="{{true}}" 
+    ></textarea>
+    <!-- 右侧：图片上传区 -->
+    <view class="photo-box-right" bindtap="chooseImage">
+      <block wx:if="{{!photoPath}}">
+        <view class="add-icon">+</view>
+        <text class="add-text">照片</text>
+      </block>
+      <image wx:else src="{{photoPath}}" mode="aspectFill" class="preview-img-fill"></image>
+    </view>
+
+  </view>
+</view>
+
+
+  <!-- 5. 底部按钮 -->
+  <view class="footer">
+    <button class="save-btn" bindtap="saveRecord">🍻 干杯 (保存)</button>
+  </view>
+</view>
+
+

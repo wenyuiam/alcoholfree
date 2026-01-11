@@ -1,0 +1,95 @@
+<view class="page-container">
+
+  <!--  日历主体卡片 -->
+  <view class="calendar-card">
+    <!-- 2.1 头部：年月显示与切换 -->
+    <view class="calendar-header">
+      <view class="control-btn" bindtap="handlePrevMonth">
+        <text class="icon">‹</text>
+      </view>
+      <view class="date-display">
+        <text class="year-text">{{currentYear}}年</text>
+        <text class="month-text">{{currentMonth}}月</text>
+      </view>
+      <view class="control-btn" bindtap="handleNextMonth">
+          <text class="icon">›</text>
+      </view>
+    </view>
+
+    <!-- 2.2 星期栏 -->
+    <view class="week-row">
+      <view class="week-item" wx:for="{{['日','一','二','三','四','五','六']}}" wx:key="*this">{{item}}</view>
+    </view>
+
+    <!-- 2.3 日期网格 -->
+    <view class="calendar-grid">
+      <!-- 月初空白格 -->
+      <view class="day-cell empty" wx:for="{{emptyGrids}}" wx:key="*this"></view>
+      
+      <!-- 具体日期 -->
+      <view class="day-cell" wx:for="{{days}}" wx:key="day" bindtap="handleDayClick" data-day="{{item.day}}">
+         <!-- 
+            class 逻辑：
+            1. selected: 选中 (黑色大圆背景)
+            2. has-record: 有记录 (显示下方小黑点)
+          -->
+          <view class="day-content {{item.isSelected ? 'selected' : ''}} {{item.hasRecord ? 'has-record' : ''}}">
+          {{item.day}}
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 3. 下方展示区域 (放在 page-container 里面) -->
+  <view class="record-section">
+    
+    <!-- 情况A：这一天有记录 -->
+    <view class="detail-card" wx:if="{{currentRecord}}">
+      <!-- 顶部：酒名 + 数量 -->
+      <view class="card-header">
+        <view class="drink-name">{{currentRecord.cocktailName}}</view>
+        <view class="drink-amount">x {{currentRecord.amount}} 杯</view>
+      </view>
+
+      <!-- 标签区 -->
+      <view class="tags-row">
+        <view class="tag mood-tag">
+          <text>Mood</text> {{currentRecord.mood}}
+        </view>
+        <view class="tag scene-tag">
+          <text>At</text> {{currentRecord.scene}}
+        </view>
+      </view>
+
+      <!-- 文字记录 -->
+      <view class="note-content" wx:if="{{currentRecord.note}}">
+        “ {{currentRecord.note}} ”
+      </view>
+
+      <!-- 照片 -->
+      
+      <image 
+        wx:if="{{currentRecord.photoPath}}" 
+        src="{{currentRecord.photoPath}}" 
+        mode="widthFix" 
+        class="record-photo"
+      ></image>
+    </view>
+
+    <!-- 情况B：这一天没记录 -->
+    <view class="empty-state" wx:else>
+      <text class="empty-text">本日暂无记录 🥃</text>
+      
+      <!-- 只有选中了日期，才显示按钮，并且把日期传过去 -->
+      <navigator 
+        wx:if="{{selectedDate}}" 
+        url="/pages/record/record" 
+  open-type="switchTab" 
+        class="go-record-btn"
+      >
+        去记录
+      </navigator>
+    </view>
+  </view>
+
+</view> <!-- 闭合 page-container -->

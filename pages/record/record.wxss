@@ -1,0 +1,326 @@
+/* record.wxss */
+/* 全局重置：所有元素都包含边框和内边距，防止撑爆 */
+page, view, text, image, input, textarea, button {
+  box-sizing: border-box;
+}
+
+page {
+  background-color: #F6F6F6; 
+  color: #333333; 
+  padding-bottom: 180rpx; /* 给底部悬浮按钮留位置 */
+  font-family: -apple-system, BlinkMacSystemFont, 'Helvetica Neue', Helvetica, sans-serif;
+  
+}
+
+.container {
+  padding: 24rpx;
+
+}
+
+
+
+/* === 通用卡片 === */
+.section-card {
+  background-color: #FFFFFF;
+  border-radius: 32rpx; 
+  padding: 40rpx 36rpx;
+  margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 20rpx rgba(0, 0, 0, 0.03);
+  width: 100%; 
+  overflow: hidden;
+}
+
+/* 标题样式 */
+.label {
+  font-size: 30rpx;
+  font-weight: 600; /* 半粗体 */
+  color: #333;
+  margin-bottom: 24rpx;
+  display: block;
+}
+
+.header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.title {
+  font-size: 36rpx;
+  font-weight: 800; /* 特粗标题 */
+  color: #000;
+}
+
+/* 日期胶囊 */
+.date-picker {
+  font-size: 26rpx;
+  color: #666;
+  background: #F2F2F2; /* 浅灰背景 */
+  padding: 12rpx 24rpx;
+  border-radius: 100rpx;
+  font-weight: 500;
+}
+
+/* === 核心控制行 (输入+步进器) === */
+.cocktail-control-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20rpx;
+}
+
+/* 左侧：搜索胶囊 */
+.name-input-box {
+  flex: 1;
+  background-color: #F7F7F7; /* 非常浅的灰 */
+  height: 96rpx; /* 稍微加高，更适合手指点击 */
+  border-radius: 24rpx; /* 方圆形 */
+  display: flex;
+  align-items: center;
+  padding: 0 30rpx;
+}
+
+.search-icon {
+  margin-right: 16rpx;
+  font-size: 32rpx;
+  color: #999;
+}
+
+.real-input {
+  flex: 1;
+  font-size: 30rpx;
+  color: #333;
+  height: 100%;
+  font-weight: 500;
+}
+
+.placeholder-style {
+  color: #BBBBBB;
+}
+
+/* 右侧：步进器 */
+.stepper-compact {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #FFFFFF;
+  border: 2rpx solid #EEEEEE; /* 细边框 */
+  border-radius: 24rpx;
+  padding: 0 10rpx;
+  height: 96rpx;
+  width: 220rpx; /* 固定宽度 */
+  box-sizing: border-box;
+}
+
+.step-btn-small {
+  width: 60rpx;
+  height: 60rpx;
+  line-height: 56rpx; /* 垂直居中微调 */
+  text-align: center;
+  border-radius: 16rpx;
+  background-color: #F7F7F7;
+  color: #333;
+  font-size: 36rpx;
+  font-weight: bold;
+}
+
+.step-btn-small:active {
+  background-color: #E0E0E0;
+}
+
+.step-btn-small.active {
+  background-color: #333; 
+  color: #fff;
+}
+
+.step-num-small {
+  font-size: 36rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+
+
+/* === 滚动容器通用样式 === */
+.scroll-container {
+  width: 100%;
+  white-space: nowrap; /* 强制不换行 */
+  display: flex;       /* 开启 Flex */
+  padding: 20rpx 0;    /* 上下留点空隙防止阴影被切 */
+}
+
+/* 隐藏滚动条 */
+.scroll-container::-webkit-scrollbar {
+  display: none;
+  width: 0;
+  height: 0;
+  color: transparent;
+}
+
+/* === 1. 心情样式  === */
+.mood-item {
+  display: inline-flex; /* 改为 inline-flex 适应滚动 */
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  
+  /* 原有外观 */
+  opacity: 0.4; 
+  transition: all 0.2s;
+  background: #ffffff;
+  padding: 2rpx;
+  border-radius: 20rpx;
+  width: 100rpx;
+  
+  /* 新增：防止挤压 & 右侧间距 */
+  flex-shrink: 0; 
+  margin-right: 30rpx; 
+}
+
+/* 选中状态 (原样) */
+.mood-item.selected {
+  opacity: 1;
+  background: #FFF8E1; 
+  border: 2rpx solid #F2D06B;
+}
+
+.mood-emoji {
+  font-size: 46rpx;
+  margin-bottom: 8rpx;
+}
+
+.mood-text {
+  font-size: 22rpx;
+  color: #666;
+  font-weight: 500;
+}
+
+/* === 2. 场景标签样式 (完全保留你的设计) === */
+.tag {
+  display: inline-flex; /* 适应滚动 */
+  align-items: center;     /* 让文字垂直居中 */
+  justify-content: center; /* 让文字水平居中 */
+  padding: 1rpx 22rpx;
+  background: #F2F2F2;
+  border-radius: 100rpx;
+  font-size: 26rpx;
+  color: #666;
+  font-weight: 500;
+  transition: all 0.1s;
+  
+  /* 新增：防止挤压 & 右侧间距 */
+  flex-shrink: 0;
+  margin-right: 20rpx;
+}
+
+/* 选中状态 (原样) */
+.tag-active {
+  background: #333333; 
+  color: #FFFFFF; 
+  font-weight: 600;
+  box-shadow: 0 4rpx 10rpx rgba(0,0,0,0.2);
+}
+
+/* 标题样式 */
+.label {
+  font-size: 30rpx;
+  font-weight: bold;
+  color: #333;
+  margin-bottom: 20rpx;
+  display: block;
+}
+
+
+/* === 备注与图片 === */
+.note-photo-wrapper {
+  display: flex;
+  justify-content: space-between;
+  background-color: #F7F7F7; /* 统一的浅灰背景 */
+  border-radius: 24rpx;
+  padding: 24rpx; /* 内部留白 */
+  height: 200rpx; /* 固定高度，形成卡片感 */
+  width: auto; 
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+/* 左侧：输入框 */
+.note-input-left {
+  flex: 1; /* 占据剩余空间 */
+  min-width: 0;
+  height: 100%;
+  font-size: 28rpx;
+  color: #333;
+  line-height: 1.5;
+  margin-right: 20rpx; /* 给右边图片留点空隙 */
+  background: transparent; /* 透明背景，融入大容器 */
+  box-sizing: border-box;
+}
+
+/* 右侧：图片盒子 */
+.photo-box-right {
+  width: 152rpx; /* 固定宽度 */
+  height: 152rpx; /* 固定高度 (与容器内高一致) */
+  background-color: #FFFFFF; /* 白色背景，突出层次 */
+  border-radius: 16rpx;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 4rpx 12rpx rgba(0,0,0,0.05); /* 轻微阴影 */
+  overflow: hidden; /* 裁剪图片圆角 */
+  flex-shrink: 0; /* 防止被挤压 */
+}
+
+/* 未上传时的加号样式 */
+.add-icon {
+  font-size: 48rpx;
+  color: #DDD;
+  line-height: 1;
+  margin-bottom: 6rpx;
+  font-weight: 300;
+}
+
+.add-text {
+  font-size: 22rpx;
+  color: #999;
+}
+
+/* 已上传图片填满 */
+.preview-img-fill {
+  width: 100%;
+  height: 100%;
+  background-color: #eee;
+}
+
+
+/* === 底部悬浮按钮 === */
+.footer {
+  position: relative; 
+  width: 100%;
+  background: transparent;
+  padding: 40rpx 40rpx 60rpx 40rpx; /* 适配 iPhone X 底部 */
+  box-shadow: none;
+}
+
+.save-btn {
+  background: #333333; /* 纯黑按钮，高端感 */
+  color: #FFFFFF;
+  font-size: 32rpx;
+  font-weight: bold;
+  border-radius: 100rpx;
+  height: 95rpx;
+  width: 50% !important;/* 关键修改 2：强制宽度 50%，填满父容器的 padding 内部空间 */
+  /* 居中显示 */
+  margin: 0 auto;          /* 左右自动居中 */
+  display: flex;             /* 开启 Flex 容器 */
+  align-items: center;       /* 垂直方向绝对居中 */
+  justify-content: center;   /* 水平方向绝对居中 */
+  line-height: normal;       /* 重置默认行高，防止干扰 */
+  padding: 0;                /* 清除微信按钮默认的内边距 */
+  box-shadow: 0 8rpx 20rpx rgba(0,0,0,0.2);
+}
+
+.save-btn:active {
+  transform: scale(0.98);
+}

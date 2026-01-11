@@ -1,0 +1,31 @@
+{
+  "pages": [
+    "pages/record/record",
+    "pages/bartender/bartender",
+    "pages/chat/chat",
+    "pages/calendar/calendar"
+  ],
+  "window": {
+    "navigationBarTitleText": "AlcoholFree"
+  },
+  "tabBar": {
+    "color": "#999999",
+    "selectedColor": "#333333",
+    "backgroundColor": "#FFFFFF",
+    "borderStyle": "black",
+    "list": [
+      {
+        "pagePath": "pages/record/record",
+        "text": "记录"
+      },
+      {
+        "pagePath": "pages/bartender/bartender",
+        "text": "调酒"
+      },
+      {
+        "pagePath": "pages/calendar/calendar",
+        "text": "日历"
+      }
+    ]
+  }
+}
